@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشاريع | الحيدر للتطوير العقاري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --silver: #C0C0C0;
+            --gray-900: #0A0A0A;
+            --gray-800: #111111;
+            --gray-700: #1A1A1A;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--gray-900);
+            color: #CCCCCC;
+            line-height: 1.8;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(192,192,192,0.2);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--silver), #8A8A8A);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gray-900);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #FFFFFF, #A0A0A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #BBBBBB;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFFFFF;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--silver);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .page-hero {
+            padding: 180px 30px 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 70%);
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(180deg, #FFFFFF, #C0C0C0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section {
+            padding: 80px 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+        }
+
+        .project-card {
+            background: #111;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(192,192,192,0.1);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(192,192,192,0.4);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .project-image {
+            height: 280px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #555;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--silver);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+
+        .project-info {
+            padding: 30px;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        .project-details {
+            display: flex;
+            gap: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: #0D0D0D;
+            border-top: 1px solid rgba(192,192,192,0.1);
+            padding: 40px 30px;
+            text-align: center;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10,10,10,0.95);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+            }
+            .nav-links.active { display: flex; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-building"></i></div>
+                <span class="logo-text">الحيدر</span>
+            </a>
+            <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="consulting.html">الاستشارات</a></li>
+                <li><a href="projects.html" class="active">المشاريع</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1 class="page-title">مشاريعنا</h1>
+        <p style="color: #888; margin-top: 15px;">إنجازات تتحدث عن نفسها</p>
+    </section>
+
+    <section class="section">
+        <div class="projects-grid">
+            <div class="project-card" data-aos="fade-up">
+                <div class="project-image">
+                    <i class="fas fa-building"></i>
+                    <span class="project-badge">قيد الإنشاء</span>
+                </div>
+                <div class="project-info">
+                    <h3>أبراج الحيدر الفضية</h3>
+                    <p>ثلاثة أبراج سكنية فاخرة بارتفاع 45 طابقاً مع إطلالات بانورامية على المدينة.</p>
+                    <div class="project-details">
+                        <span><i class="fas fa-map-marker-alt"></i> دمشق - المزة</span>
+                        <span><i class="fas fa-ruler-combined"></i> 65,000 م²</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-image">
+                    <i class="fas fa-store"></i>
+                    <span class="project-badge">مكتمل</span>
+                </div>
+                <div class="project-info">
+                    <h3>مول النخبة التجاري</h3>
+                    <p>مركز تسوق ضخم يضم 200 متجر وعلامات تجارية عالمية ومساحات ترفيهية.</p>
+                    <div class="project-details">
+                        <span><i class="fas fa-map-marker-alt"></i> حلب - الحمدانية</span>
+                        <span><i class="fas fa-ruler-combined"></i> 50,000 م²</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-image">
+                    <i class="fas fa-home"></i>
+                    <span class="project-badge">مكتمل</span>
+                </div>
+                <div class="project-info">
+                    <h3>مجمع فلل الياسمين</h3>
+                    <p>80 فيلا فاخرة بتصاميم عصرية ومسابح خاصة وحدائق على مساحات واسعة.</p>
+                    <div class="project-details">
+                        <span><i class="fas fa-map-marker-alt"></i> اللاذقية - كسب</span>
+                        <span><i class="fas fa-ruler-combined"></i> 120,000 م²</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="project-image">
+                    <i class="fas fa-hotel"></i>
+                    <span class="project-badge">قريباً</span>
+                </div>
+                <div class="project-info">
+                    <h3>فندق الحيدر بالاس</h3>
+                    <p>فندق 5 نجوم مع 300 غرفة وجناح وقاعات مؤتمرات وسبا عالمي.</p>
+                    <div class="project-details">
+                        <span><i class="fas fa-map-marker-alt"></i> دمشق - أبو رمانة</span>
+                        <span><i class="fas fa-ruler-combined"></i> 40,000 م²</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="project-image">
+                    <i class="fas fa-building-columns"></i>
+                    <span class="project-badge">قيد الإنشاء</span>
+                </div>
+                <div class="project-info">
+                    <h3>المركز المالي</h3>
+                    <p>مجمع مكاتب إدارية ذكي بتقنيات متطورة وبنية تحتية عالمية.</p>
+                    <div class="project-details">
+                        <span><i class="fas fa-map-marker-alt"></i> دمشق - اليعقوبي</span>
+                        <span><i class="fas fa-ruler-combined"></i> 35,000 م²</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="project-image">
+                    <i class="fas fa-warehouse"></i>
+                    <span class="project-badge">مكتمل</span>
+                </div>
+                <div class="project-info">
+                    <h3>المدينة اللوجستية</h3>
+                    <p>منطقة تخزين وتوزيع متكاملة بمساحات مرنة وخدمات لوجستية متطورة.</p>
+                    <div class="project-details">
+                        <span><i class="fas fa-map-marker-alt"></i> ريف دمشق - عدرا</span>
+                        <span><i class="fas fa-ruler-combined"></i> 200,000 م²</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2024 الحيدر للتطوير العقاري. | 
+            <a href="privacy.html" style="color: #888;">سياسة الخصوصية</a> | 
+            <a href="terms.html" style="color: #888;">الشروط والأحكام</a>
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: true });</script>
+</body>
+</html>

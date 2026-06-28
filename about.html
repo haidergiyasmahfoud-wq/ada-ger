@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن | الحيدر للتطوير العقاري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --silver: #C0C0C0;
+            --silver-light: #E8E8E8;
+            --gray-900: #0A0A0A;
+            --gray-800: #111111;
+            --gray-700: #1A1A1A;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--gray-900);
+            color: #CCCCCC;
+            line-height: 1.8;
+        }
+
+        /* نفس النافبار من الصفحة الرئيسية */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(192,192,192,0.2);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--silver), #8A8A8A);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gray-900);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #FFFFFF, #A0A0A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #BBBBBB;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FFFFFF;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--silver);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* الهيرو الداخلي */
+        .page-hero {
+            padding: 180px 30px 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23111111" fill-opacity="0.5" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(180deg, #FFFFFF, #C0C0C0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .breadcrumb {
+            color: #888;
+            margin-top: 15px;
+        }
+
+        .breadcrumb a {
+            color: var(--silver);
+            text-decoration: none;
+        }
+
+        /* المحتوى */
+        .section {
+            padding: 80px 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(145deg, #1A1A1A, #0D0D0D);
+            border: 1px solid rgba(192,192,192,0.15);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            font-size: 8rem;
+            color: #444;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #999;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background: linear-gradient(145deg, #1A1A1A, #111111);
+            border: 1px solid rgba(192,192,192,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            border-color: rgba(192,192,192,0.4);
+            transform: translateY(-5px);
+        }
+
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--silver);
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            color: #E0E0E0;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            background: #0D0D0D;
+            border-top: 1px solid rgba(192,192,192,0.1);
+            padding: 40px 30px;
+            text-align: center;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10,10,10,0.95);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+            }
+            .nav-links.active { display: flex; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-building"></i></div>
+                <span class="logo-text">الحيدر</span>
+            </a>
+            <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html" class="active">من نحن</a></li>
+                <li><a href="consulting.html">الاستشارات</a></li>
+                <li><a href="projects.html">المشاريع</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1 class="page-title">من نحن</h1>
+        <p class="breadcrumb"><a href="index.html">الرئيسية</a> / من نحن</p>
+    </section>
+
+    <section class="section">
+        <div class="about-grid">
+            <div class="about-image" data-aos="fade-left">
+                <i class="fas fa-building"></i>
+            </div>
+            <div class="about-content" data-aos="fade-right">
+                <h2>قصة الحيدر</h2>
+                <p>تأسست شركة الحيدر للتطوير العقاري عام 1999 على يد المهندس غياث محفوض، بهدف إعادة تعريف مفهوم التطوير العقاري في سوريا والمنطقة.</p>
+                <p>منذ ذلك الحين، نمت الشركة لتصبح واحدة من أبرز المطورين العقاريين، مع أكثر من 150 مشروعاً منجزاً تشمل الأبراج السكنية الفاخرة، المراكز التجارية، والمجمعات السكنية المتكاملة.</p>
+                <p>نفخر بفريقنا الذي يضم أكثر من 300 خبير ومهندس، نعمل معاً لتحويل الرؤى إلى واقع ملموس يلبي تطلعات عملائنا.</p>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>رؤيتنا</h3>
+                        <p>أن نكون الخيار الأول في التطوير العقاري الفاخر على مستوى الشرق الأوسط.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>مهمتنا</h3>
+                        <p>تقديم مشاريع عقارية مبتكرة تجمع بين الفخامة والاستدامة وجودة الحياة.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-gem"></i>
+                        <h3>قيمنا</h3>
+                        <p>النزاهة، الابتكار، الجودة، والالتزام تجاه عملائنا ومجتمعنا.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2024 الحيدر للتطوير العقاري. جميع الحقوق محفوظة. | 
+            <a href="privacy.html" style="color: #888;">سياسة الخصوصية</a> | 
+            <a href="terms.html" style="color: #888;">الشروط والأحكام</a>
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+</html>

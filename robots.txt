@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+Sitemap: https://www.haidar-realestate.com/sitemap.xml
+
+# منع الفهرسة للملفات الحساسة
+Disallow: /*.log$
+Disallow: /*.sql$
+Disallow: /*.env$
